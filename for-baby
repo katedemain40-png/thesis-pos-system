@@ -1,1 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>For Baby ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f2, #ffffff);
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ffd6e8, #ffffff);
+    opacity: .25;
+    z-index: -1;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: #ff8fb8;
+    opacity: .35;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    30% {
+        opacity: .5;
+    }
+    100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* Card */
+.card {
+    width: 90%;
+    max-width: 430px;
+    background: rgba(255, 255, 255, .75);
+    backdrop-filter: blur(18px);
+    border-radius: 28px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(255, 105, 180, .18);
+    animation: fade 1.2s;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 32px;
+    color: #ff4f8f;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+button {
+    margin-top: 35px;
+    background: #ff6aa2;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, .25);
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ff4f8f;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #999;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Envelope Styles & Animation */
+#envelope {
+    font-size: 90px;
+    cursor: pointer;
+    transition: .4s;
+    margin-top: 25px;
+    display: inline-block;
+}
+
+#envelope:hover {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.open {
+    animation: pop .6s;
+}
+
+/* Letter Scrollable Area */
+#letterText {
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-line;
+}
+
+/* Final Card Styles */
+#finalText {
+    font-size: 20px;
+    line-height: 2;
+    font-weight: 600;
+    color: #ff5c96;
+    min-height: 180px;
+    white-space: pre-line;
+}
+
+#replayBtn {
+    animation: fade 1.5s;
+}
+</style>
+
+</head>
+<body>
+    
+<!-- 1. Welcome Card -->
+<div class="card" id="welcomeCard">
+    <h1>for baby ❤️</h1>
+    <p>
+        this page wasn't made for everyone.
+        <br><br>
+        it was made for someone who became my safe place,
+        my comfort person,
+        my favorite notification,
+        and the one i'll always choose.
+        <br><br>
+        if you think this page was made for you...
+        then maybe...
+        just maybe...
+        you're the baby i'm talking about.
+    </p>
+    <button onclick="openLogin()">continue ♡</button>
+    <div class="footer">made with love, just for you.</div>
+</div>
+
+<!-- 2. Login Card -->
+<div class="card" id="loginCard" style="display:none;">
+    <h1>identity check 🔐</h1>
+    <p>
+        before anything else...
+        <br><br>
+        i need to make sure this reaches the right baby.
+    </p>
+    <input id="babyName" placeholder="enter your name">
+    <button onclick="verifyName()">verify ♡</button>
+    <p id="errorMessage" style="display:none;color:#ff5f7d;margin-top:20px;">
+        hmm...
+        <br><br>
+        this letter wasn't meant for you.
+        only my baby can continue.
+    </p>
+</div>
+
+<!-- 3. Promise Card -->
+<div class="card" id="promiseCard" style="display:none;">
+    <h1>one small promise 🤍</h1>
+    <p>
+        before you continue...
+        <br><br>
+        promise me you'll read this until the very end.
+        <br><br>
+        every word here was written with love.
+    </p>
+    <button onclick="showQuestion()">i promise ♡</button>
+</div>
+
+<!-- 4. Question Card -->
+<div class="card" id="questionCard" style="display:none;">
+    <h1>can i ask you something? 🌸</h1>
+    <p>do you know how important you are to me?</p>
+    <br>
+    <button onclick="startLoading()" style="margin-top: 10px;">maybe</button><br>
+    <button onclick="startLoading()" style="margin-top: 15px;">i'm not sure</button><br>
+    <button onclick="startLoading()" style="margin-top: 15px;">i don't know</button>
+</div>
+
+<!-- 5. Envelope Card -->
+<div class="card" id="envelopeCard" style="display:none;">
+    <h1>your surprise is ready 💌</h1>
+    <p>
+        one last step...
+        <br><br>
+        tap the envelope to open your letter.
+    </p>
+    <div id="envelope" class="open" onclick="openEnvelope()">
+        💌
+    </div>
+    <p style="margin-top:20px;font-size:14px;color:#999;">
+        tap me, baby ♡
+    </p>
+</div>
+
+<!-- 6. Loading Card -->
+<div class="card" id="loadingCard" style="display:none;">
+    <h1>preparing your surprise... ❤️</h1>
+    <p id="loadingText">unlocking...<br><br>0%</p>
+</div>
+
+<!-- 7. Letter Card -->
+<div class="card" id="letterCard" style="display:none;">
+    <h1>to my dearest baby ❤️</h1>
+    <p id="letterText" style="text-align: left;">
+        Loading your letter...
+    </p>
+</div>
+
+<!-- 8. Final Card -->
+<div class="card" id="finalCard" style="display:none;">
+    <h1>one last thing... 🤍</h1>
+    <p id="finalText"></p>
+    <br>
+    <button id="replayBtn" onclick="location.reload()" style="display:none;">
+        read it again ♡
+    </button>
+</div>
+
+<script>
+function openLogin(){
+    document.getElementById("welcomeCard").style.display = "none";
+    document.getElementById("loginCard").style.display = "block";
+}
+
+function verifyName(){
+    let name = document.getElementById("babyName").value.trim().toLowerCase();
+
+    if(name === "angeline"){
+        document.getElementById("loginCard").innerHTML = `
+            <h1>access granted ❤️</h1>
+            <p>
+                welcome, baby.
+                <br><br>
+                i've been waiting for you.
+            </p>
+        `;
+
+        setTimeout(function(){
+            showPromise();
+        }, 2500);
+    } else {
+        document.getElementById("errorMessage").style.display = "block";
+    }
+}
+
+function showPromise(){
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("promiseCard").style.display = "block";
+}
+
+function showQuestion(){
+    document.getElementById("promiseCard").style.display = "none";
+    document.getElementById("questionCard").style.display = "block";
+}
+
+function startLoading(){
+    document.getElementById("questionCard").style.display = "none";
+    document.getElementById("loadingCard").style.display = "block";
+    
+    let percent = 0;
+    let timer = setInterval(function(){
+        percent += 5;
+        document.getElementById("loadingText").innerHTML = "unlocking your surprise...<br><br>" + percent + "%";
+        
+        if(percent >= 100){
+            clearInterval(timer);
+            setTimeout(function(){
+                document.getElementById("loadingCard").style.display = "none";
+                document.getElementById("envelopeCard").style.display = "block";
+                document.getElementById("envelope").classList.add("open");
+            }, 1000);
+        }
+    }, 120);
+}
+
+function openEnvelope(){
+    document.getElementById("envelopeCard").style.display = "none";
+    document.getElementById("letterCard").style.display = "block";
+    startTyping();
+}
+
+function startTyping(){
+    const message = `hi baby,
+
+if you're reading this right now, thank you for taking the time to open this little surprise i made just for you.
+
+i know life hasn't always been easy for us. we've both had moments where we felt tired, scared, confused, and overwhelmed. but despite everything, one thing has never changed...
+
+it's you.
+
+thank you for always checking on me, for making me feel safe, for listening to me even when i don't know how to explain what i'm feeling.
+
+thank you for staying, especially during the days when i wasn't easy to understand.
+
+thank you for being patient with me.
+
+thank you for making me feel loved in ways i never thought i deserved.
+
+sayo, hindi ko kailangan maging malakas palagi.
+
+with you, i can be soft, i can be vulnerable, and i can simply be myself without the fear of being judged.
+
+i appreciate every little thing you do.
+
+every good morning.
+
+every good night.
+
+every random update.
+
+every reassurance.
+
+every effort.
+
+every sacrifice.
+
+every "ingat ka."
+
+every "kumain ka na ba?"
+
+those little things may seem ordinary, but to me, they mean everything.
+
+thank you for making me feel seen, heard, and loved.
+
+i'm so proud of you, baby.
+
+proud of your strength.
+
+proud of your kind heart.
+
+proud of the person you're becoming.
+
+even on the days you doubt yourself, please know that i'll always believe in you.
+
+i know you've been through things that made trusting people difficult.
+
+i know there are moments when fear becomes louder than hope.
+
+but i hope little by little...
+
+i become your safe place,
+
+just like how you've become mine.
+
+i may not be perfect.
+
+i'll make mistakes.
+
+i'll have bad days too.
+
+but i promise i'll always choose to understand you,
+
+communicate with you,
+
+grow with you,
+
+and love you through every version of yourself.
+
+thank you for loving me.
+
+thank you for choosing me.
+
+thank you for becoming one of the best things that ever happened in my life.
+
+i'll never get tired of reminding you how important you are to me.
+
+and if one day you forget how amazing,
+
+kind,
+
+beautiful,
+
+and lovable you are...
+
+come back to this little website.
+
+read this again.
+
+and remember that somewhere in this world...
+
+there's someone who's endlessly grateful that you exist.
+
+mahal na mahal kita, baby.
+
+palagi.
+
+sobra.
+
+lagi't lagi.
+
+at kahit ilang beses pa akong tanungin kung sino ang pipiliin ko...
+
+ikaw at ikaw pa rin.
+
+thank you for existing.
+
+thank you for making my life brighter.
+
+i'll always be here,
+
+cheering for you,
+
+believing in you,
+
+supporting you,
+
+and loving you through every season of your life.
+
+i hope this little website reminds you that you'll always have a home in my heart.
+
+i love the way you make my world feel softer,
+
+warmer,
+
+safer,
+
+and happier.
+
+please don't ever forget that no matter what happens,
+
+you'll always be my favorite person.
+
+my safe place.
+
+my comfort.
+
+my home.
+
+mahal na mahal kita, baby.
+
+
+forever yours,
+
+♡`;
+
+    let i = 0;
+    let speed = 80;
+
+    const target = document.getElementById("letterText");
+    target.innerHTML = "";
+
+    const typing = setInterval(function(){
+        target.innerHTML += message.charAt(i);
+        target.scrollTop = target.scrollHeight;
+        i++;
+
+        if(i >= message.length){
+            clearInterval(typing);
+            setTimeout(showEnding, 2500);
+        }
+    }, speed);
+}
+
+function showEnding(){
+    document.getElementById("letterCard").style.display = "none";
+    document.getElementById("finalCard").style.display = "block";
+    const lines = [
+        "one last thing... 🤍",
+        "if i had to choose again...",
+        "i'd still choose you.",
+        "in every lifetime.",
+        "every universe.",
+        "every version of me.",
+        "it's always going to be you.",
+        "angeline.",
+        "🤍",
+        "mahal na mahal kita, baby.",
+        "palagi.",
+        "sobra.",
+        "lagi't lagi."
+    ];
+    let i = 0;
+    const text = document.getElementById("finalText");
+    text.innerHTML = "";
+    const timer = setInterval(function(){
+        text.innerHTML += lines[i] + "<br><br>";
+        i++;
+        if(i >= lines.length){
+            clearInterval(timer);
+            document.getElementById("replayBtn").style.display = "inline-block";
+        }
+    }, 1800);
+}
+
+/* Floating Hearts Generator */
+for(let i = 0; i < 35; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
